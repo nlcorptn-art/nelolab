@@ -1,0 +1,61 @@
+// Everything to fill in before launch.
+const CONFIG = {
+  supportEmail: 'nelocustomersupport@gmail.com',
+  social: [], // e.g. [{ label: 'Instagram', url: 'https://...' }]
+
+  // When you last counted your stock. Paid orders after this are subtracted automatically.
+  // When you restock or recount: update the numbers below AND set this to the current date and time.
+  stockCountedAt: '2026-12-17T00:00:00Z',
+
+  shippingCents: 1500, // flat rate, United States only
+
+  // Server URL that creates a hosted checkout session (serve.js provides it). null disables Place Order.
+  // POST {items:[{id,qty}], customer} -> {url}
+  // GET <url>/<orderId> -> {paid, id, email, items:[{name,qty,lineCents}], subtotalCents, shippingCents, taxCents, totalCents}
+  // The server MUST recompute prices and re-check eligibility; the browser can be edited.
+  checkoutEndpoint: '/api/checkout',
+};
+
+// Photos that are .jpg instead of .webp.
+const JPG = ['nad-500mg', 'sermorelin-5mg', 'tirzepatide-10mg', 'reta-10mg'];
+
+// STOCK: the last number on each product line is how many you had at stockCountedAt. 0 left shows Sold Out.
+// Prices are in dollars. Categories are a first pass: confirm before launch. List order is the order shown.
+// status 'research' shows the research-use-only label. Set sellable: true only after legal and payment-provider verification.
+const PRODUCTS = [
+  ['Tirzepatide', '10mg', 'Diet', 50, 10],
+  ['Semax', '10mg', 'Healing', 50, 10],
+  ['Semaglutide', '10mg', 'Diet', 50, 10],
+  ['MT-1', '10mg', 'Skin', 45, 10],
+  ['MT-2', '10mg', 'Skin', 45, 10],
+  ['IGF-1 LR3', '1000mcg', 'Healing', 80, 10],
+  ['Glutathione', '600mcg', 'Skin', 50, 10],
+  ['Bac water', '10ml', 'Healing', 10, 10],
+  ['Ipamorelin', '10mg', 'Healing', 45, 10],
+  ['Epithalon', '10mg', 'Skin', 50, 10],
+  ['GHKcu', '50mg', 'Skin', 50, 10],
+  ['Tesamorelin', '10mg', 'Diet', 80, 10],
+  ['TB-500', '10mg', 'Healing', 75, 10],
+  ['BPC-157', '10mg', 'Healing', 60, 10],
+  ['MOTS-c', '10mg', 'Diet', 80, 10],
+  ['NAD+', '500mg', 'Healing', 80, 10],
+  ['Reta', '10mg', 'Diet', 60, 10],
+  ['Sermorelin', '5mg', 'Healing', 70, 10],
+].map(([compound, amount, category, dollars, stock]) => {
+  const id = `${compound} ${amount}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  return {
+    id,
+    name: `${compound} ${amount}`,
+    category,
+    priceCents: dollars * 100,
+    status: 'research',
+    sellable: false,
+    stock,
+    get soldOut() { return this.stock === 0; },
+    specs: { Amount: amount, Form: 'To be confirmed', Purity: 'To be confirmed', Storage: 'To be confirmed' },
+    info: 'Supplied for in-vitro laboratory research only. Not for human or veterinary consumption.',
+    image: `images/${id}.${JPG.includes(id) ? 'jpg' : 'webp'}`, // photos live in the images folder, named after the product id
+  };
+});
+
+if (typeof module !== 'undefined') module.exports = { CONFIG, PRODUCTS };

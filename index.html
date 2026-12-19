@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NELOLABS</title>
+  <meta name="description" content="NELOLABS research peptide catalog. For in-vitro laboratory use only.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://js.stripe.com/dahlia/stripe.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#/">NELOLABS</a>
+      <nav aria-label="Main">
+        <a href="#/">Home</a>
+        <a href="#/support">Support</a>
+      </nav>
+      <a class="cartlink" href="#/cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2h10.8L21 7H6.2M9 20h.01M17 20h.01"/></svg>
+        <span class="sr">Shopping cart, items:</span>
+        <span id="count" aria-live="polite">0</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1"></main>
+
+  <footer>
+    <div class="wrap cols">
+      <div>
+        <a class="logo" href="#/">NELOLABS</a>
+        <p>Research compounds for in-vitro laboratory use. Not for human or veterinary consumption.</p>
+      </div>
+      <nav aria-label="Shop">
+        <a href="#/">Home</a>
+      </nav>
+      <nav aria-label="Legal">
+        <a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms and Conditions</a><a href="#/shipping">Shipping and Returns</a>
+      </nav>
+      <div id="contact">
+        <a href="#/support">Customer Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="gate" aria-labelledby="gate-title">
+    <p class="eyebrow">RESEARCH USE ONLY</p>
+    <h2 id="gate-title">You must be 21 or older to enter</h2>
+    <p>NELOLABS supplies research compounds strictly for in-vitro laboratory use — not for human or veterinary consumption. By entering you confirm you are at least 21 and agree to our <a href="#/terms" target="_blank" rel="noopener">Terms &amp; RUO Agreement</a>.</p>
+    <button class="btn" id="enter">I am 21 or older - Enter</button>
+    <button class="btn alt" id="leave">Exit</button>
+  </dialog>
+
+  <noscript><p class="wrap">This store needs JavaScript.</p></noscript>
+  <script src="config.js"></script>
+  <script src="cart.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "nelolabs",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node test.js && node test-server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
