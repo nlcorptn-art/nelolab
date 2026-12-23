@@ -61,7 +61,7 @@ function home() {
     <div id="results">${grid(PRODUCTS)}</div>`;
   document.getElementById('q').addEventListener('input', (e) => {
     const q = e.target.value.trim().toLowerCase();
-    const found = PRODUCTS.filter((p) => `${p.name} ${p.category}`.toLowerCase().includes(q));
+    const found = PRODUCTS.filter((p) => `${p.name} ${p.category} ${p.aliases}`.toLowerCase().includes(q));
     document.getElementById('results').innerHTML = found.length
       ? grid(found)
       : '<p class="empty">No products match your search. Try a product name or a category such as Skin.</p>';
@@ -95,11 +95,15 @@ function product(p) {
 // Display only: serve.js computes what is actually charged.
 function summary(lines) {
   const sub = lines.reduce((a, l) => a + l.lineCents, 0);
-  return `<dl class="totals">
+  const ship = shippingFor(sub, CONFIG);
+  const goal = CONFIG.freeShippingCents;
+  return `<div class="meter"><p>${ship ? `Add <strong>${money(goal - sub)}</strong> more for free shipping` : 'You have free shipping'}</p>
+    <div role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="${goal / 100}" aria-valuenow="${Math.min(sub, goal) / 100}"><span style="width:${Math.min(100, (sub / goal) * 100)}%"></span></div></div>
+  <dl class="totals">
     <dt>Subtotal</dt><dd>${money(sub)}</dd>
-    <dt>Shipping</dt><dd>${money(CONFIG.shippingCents)}</dd>
+    <dt>Shipping</dt><dd>${ship ? money(ship) : 'Free'}</dd>
     <dt>Taxes</dt><dd>${money(0)}</dd>
-    <dt class="total">Total</dt><dd class="total">${money(sub + CONFIG.shippingCents)}</dd>
+    <dt class="total">Total</dt><dd class="total">${money(sub + ship)}</dd>
   </dl>`;
 }
 
@@ -247,7 +251,7 @@ const PAGES = {
     <p>All products are supplied strictly for in-vitro laboratory research. They are not for human or veterinary consumption, and are not drugs, foods, cosmetics or dietary supplements.</p>
     <p>You agree to handle products only in a suitable laboratory setting and to follow all laws that apply to you.</p>
     <p>No statement on this site has been evaluated by the FDA. Nothing here is medical advice.</p>`,
-  shipping: `<h1>Shipping and Returns</h1><p>We ship within the United States only, for a flat ${money(CONFIG.shippingCents)}. Delivery times and the return policy will be published before ordering opens. Email ${mail} with questions.</p>`,
+  shipping: `<h1>Shipping and Returns</h1><p>We ship within the United States only, for ${money(CONFIG.shippingCents)} per order, or free on orders of ${money(CONFIG.freeShippingCents)} or more. Delivery times and the return policy will be published before ordering opens. Email ${mail} with questions.</p>`,
 };
 
 function render() {
@@ -308,11 +312,16 @@ document.getElementById('contact').insertAdjacentHTML('beforeend',
 
 // 21+ gate. The Terms page stays readable so the agreement can be reviewed first.
 const gate = document.getElementById('gate');
-let entered = store.get('nelo-21') === 'yes';
+let entered = store.get('nelo-21-v2') === 'yes';
 const needGate = () => !entered && location.hash !== '#/terms';
 gate.addEventListener('cancel', (e) => e.preventDefault());
 gate.addEventListener('close', () => { if (needGate()) gate.showModal(); });
-document.getElementById('enter').addEventListener('click', () => { entered = true; store.set('nelo-21', 'yes'); gate.close(); });
+const enter = document.getElementById('enter');
+const boxes = [...gate.querySelectorAll('input[type="checkbox"]')];
+const ticked = () => boxes.every((b) => b.checked);
+gate.addEventListener('change', () => { enter.disabled = !ticked(); });
+enter.disabled = !ticked(); // a reload can restore the ticks
+enter.addEventListener('click', () => { if (!ticked()) return; entered = true; store.set('nelo-21-v2', 'yes'); gate.close(); });
 // Browsers only let a script close tabs it opened itself, so otherwise leave the site.
 document.getElementById('leave').addEventListener('click', () => { window.close(); location.replace('about:blank'); });
 

@@ -31,7 +31,7 @@ Set in [serve.js](serve.js), in `sessionForm()`:
 
 ## Please check
 
-- Not yet tried against real Stripe: confirm `shipping_options` ($15 flat) still appears in a test order.
+- Not yet tried against real Stripe: confirm `shipping_options` appears in a test order: $12 under $100, free at $100 or more.
 
 ## Setup
 

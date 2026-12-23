@@ -17,4 +17,7 @@ const cartLines = (cart, products) =>
 
 const canCheckout = (lines, endpoint) => Boolean(endpoint) && lines.length > 0 && lines.every((l) => l.product.sellable);
 
-if (typeof module !== 'undefined') module.exports = { loadCart, cartLines, canCheckout, clampQty };
+// Subtotal at or above the free-shipping amount ships free. One rule, shared by the page, the server and the tests.
+const shippingFor = (subtotalCents, cfg) => (subtotalCents >= cfg.freeShippingCents ? 0 : cfg.shippingCents);
+
+if (typeof module !== 'undefined') module.exports = { loadCart, cartLines, canCheckout, clampQty, shippingFor };

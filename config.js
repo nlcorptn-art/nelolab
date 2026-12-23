@@ -5,9 +5,10 @@ const CONFIG = {
 
   // When you last counted your stock. Paid orders after this are subtracted automatically.
   // When you restock or recount: update the numbers below AND set this to the current date and time.
-  stockCountedAt: '2026-12-20T22:34:03Z',
+  stockCountedAt: '2026-12-17T00:00:00Z',
 
-  shippingCents: 1500, // flat rate, United States only
+  shippingCents: 1200, // flat rate under the free-shipping amount, United States only
+  freeShippingCents: 10000, // orders of this subtotal or more ship free
 
   // Server URL that creates a hosted checkout session (serve.js provides it). null disables Place Order.
   // POST {items:[{id,qty}], customer} -> {url}
@@ -24,32 +25,35 @@ const JPG = ['nad-500mg', 'sermorelin-5mg', 'tirzepatide-10mg', 'reta-10mg'];
 // status 'research' shows the research-use-only label. Set sellable: true only after legal and payment-provider verification.
 const PRODUCTS = [
   ['Tirzepatide', '10mg', 'Diet', 50, 10],
-  ['Semax', '10mg', 'Healing', 50, 10],
-  ['Semaglutide', '10mg', 'Diet', 50, 10],
+  ['NL-3 RT', '10mg', 'Diet', 60, 10, { id: 'reta-10mg', aliases: 'reta retatrutide', billedAs: 'Retatrutide 10mg' }],
+  ['Tesamorelin', '10mg', 'Diet', 80, 10],
+  ['GHKcu', '50mg', 'Skin', 50, 10],
   ['MT-1', '10mg', 'Skin', 45, 10],
   ['MT-2', '10mg', 'Skin', 45, 10],
-  ['IGF-1 LR3', '1000mcg', 'Healing', 80, 10],
-  ['Glutathione', '600mcg', 'Skin', 50, 10],
-  ['Bac water', '10ml', 'Healing', 10, 10],
-  ['Ipamorelin', '10mg', 'Healing', 45, 10],
-  ['Epithalon', '10mg', 'Skin', 50, 10],
-  ['GHKcu', '50mg', 'Skin', 50, 10],
-  ['Tesamorelin', '10mg', 'Diet', 80, 10],
-  ['TB-500', '10mg', 'Healing', 75, 10],
+  ['NAD+', '500mg', 'Healing', 80, 10],
+  ['Sermorelin', '5mg', 'Healing', 70, 10],
   ['BPC-157', '10mg', 'Healing', 60, 10],
   ['MOTS-c', '10mg', 'Diet', 80, 10],
-  ['NAD+', '500mg', 'Healing', 80, 10],
-  ['Reta', '10mg', 'Diet', 60, 10],
-  ['Sermorelin', '5mg', 'Healing', 70, 10],
-].map(([compound, amount, category, dollars, stock]) => {
-  const id = `${compound} ${amount}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  ['TB-500', '10mg', 'Healing', 75, 10],
+  ['Semax', '10mg', 'Healing', 50, 10],
+  ['Semaglutide', '10mg', 'Diet', 50, 10],
+  ['IGF-1 LR3', '1000mcg', 'Healing', 80, 10],
+  ['Glutathione', '600mcg', 'Skin', 50, 10],
+  ['Ipamorelin', '10mg', 'Healing', 45, 10],
+  ['Epithalon', '10mg', 'Skin', 50, 10],
+  ['Bac water', '10ml', 'Healing', 10, 10],
+// Optional last item: { id (keeps the photo file name), aliases (extra search words), billedAs (the name Stripe shows) }.
+].map(([compound, amount, category, dollars, stock, extra = {}]) => {
+  const id = extra.id ?? `${compound} ${amount}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   return {
     id,
     name: `${compound} ${amount}`,
+    aliases: extra.aliases ?? '',
+    billedAs: extra.billedAs ?? `${compound} ${amount}`,
     category,
     priceCents: dollars * 100,
     status: 'research',
-    sellable: true,
+    sellable: false,
     stock,
     get soldOut() { return this.stock === 0; },
     specs: { Amount: amount, Form: 'To be confirmed', Purity: 'To be confirmed', Storage: 'To be confirmed' },
