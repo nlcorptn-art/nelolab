@@ -57,7 +57,7 @@ const PRODUCTS = [
     get onSale() { return Date.now() < Date.parse(CONFIG.saleEnds); },
     get priceCents() { return (this.onSale ? sale : regular) * 100; },
     status: 'research',
-    sellable: false,
+    sellable: true,
     stock,
     get soldOut() { return this.stock === 0; },
     specs: { Amount: amount, Form: 'To be confirmed', Purity: 'To be confirmed', Storage: 'To be confirmed' },
