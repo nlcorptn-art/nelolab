@@ -5,7 +5,7 @@ const CONFIG = {
 
   // When you last counted your stock. Paid orders after this are subtracted automatically.
   // When you restock or recount: update the numbers below AND set this to the current date and time.
-  stockCountedAt: '2026-12-23T17:24:47Z',
+  stockCountedAt: '2026-12-23T19:09:17Z',
 
   saleEnds: '2026-12-31T23:59:00-08:00', // sale prices and banner end at this moment (-08:00 is Pacific time); '' turns the sale off
   shippingCents: 1200, // flat rate under the free-shipping amount, United States only
