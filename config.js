@@ -43,7 +43,7 @@ const PRODUCTS = [
   ['Glutathione', '600mcg', 'Skin', 65, 50, 10],
   ['Ipamorelin', '10mg', 'Healing', 55, 45, 10],
   ['Epithalon', '10mg', 'Skin', 60, 50, 10],
-  ['Bac water', '10ml', 'Healing', 20, 15, 9],
+  ['Bac water', '10ml', 'Healing', 20, 15, 29],
 // Optional last item: { id (keeps the photo file name), aliases (extra search words), billedAs (the name Stripe shows) }.
 ].map(([compound, amount, category, regular, sale, stock, extra = {}]) => {
   const id = extra.id ?? `${compound} ${amount}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
