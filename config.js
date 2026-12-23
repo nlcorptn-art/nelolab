@@ -5,7 +5,7 @@ const CONFIG = {
 
   // When you last counted your stock. Paid orders after this are subtracted automatically.
   // When you restock or recount: update the numbers below AND set this to the current date and time.
-  stockCountedAt: '2026-12-17T00:00:00Z',
+  stockCountedAt: '2026-12-23T17:24:47Z',
 
   saleEnds: '2026-12-31T23:59:00-08:00', // sale prices and banner end at this moment (-08:00 is Pacific time); '' turns the sale off
   shippingCents: 1200, // flat rate under the free-shipping amount, United States only
@@ -43,7 +43,7 @@ const PRODUCTS = [
   ['Glutathione', '600mcg', 'Skin', 65, 50, 10],
   ['Ipamorelin', '10mg', 'Healing', 55, 45, 10],
   ['Epithalon', '10mg', 'Skin', 60, 50, 10],
-  ['Bac water', '10ml', 'Healing', 20, 15, 10],
+  ['Bac water', '10ml', 'Healing', 20, 15, 9],
 // Optional last item: { id (keeps the photo file name), aliases (extra search words), billedAs (the name Stripe shows) }.
 ].map(([compound, amount, category, regular, sale, stock, extra = {}]) => {
   const id = extra.id ?? `${compound} ${amount}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
