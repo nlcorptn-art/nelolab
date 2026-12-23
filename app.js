@@ -37,12 +37,16 @@ const button = (p) => p.soldOut
   ? '<button class="btn" disabled>Sold Out</button>'
   : `<button class="btn add" data-id="${p.id}" aria-label="${cart[p.id] ? 'View Cart' : 'Add to Cart'}: ${p.name}">${cart[p.id] ? 'View Cart' : 'Add to Cart'}</button>`;
 
+const price = (p) => p.onSale
+  ? `<p class="price"><del><span class="sr">Regular price </span>${money(p.regularCents)}</del> <span class="sr">Sale price </span><span class="deal">${money(p.priceCents)}</span> <span class="save">Save ${money(p.regularCents - p.priceCents).replace('.00', '')}</span></p>`
+  : `<p class="price">${money(p.priceCents)}</p>`;
+
 const card = (p) => `<li class="card">
   <a href="#/product/${p.id}">
     <img src="${picture(p)}" alt="${p.name}" width="400" height="400" loading="lazy">
     <h3>${p.name}</h3>
     <p class="muted">${p.category} · Research use only</p>
-    <p class="price">${money(p.priceCents)}</p>
+    ${price(p)}
   </a>
   ${button(p)}
 </li>`;
@@ -81,7 +85,7 @@ function product(p) {
       <p class="muted"><a href="#/${p.category.toLowerCase()}">${p.category}</a></p>
       <h1>${p.name}</h1>
       ${ruo(p)}
-      <p class="price">${money(p.priceCents)}</p>
+      ${price(p)}
       <label class="qtyfield">Quantity <input id="qty" type="number" min="1" max="${p.stock}" value="${cart[p.id] || 1}" ${cart[p.id] || p.soldOut ? 'disabled' : ''}></label>
       ${button(p)}
       <h2>Specifications</h2>
@@ -337,3 +341,16 @@ fetch('/api/stock').then((r) => (r.ok ? r.json() : null)).then((left) => {
   updateCount();
   if (!/^#\/(checkout|order)/.test(location.hash)) render(); // never wipe a half-filled form
 }).catch(() => {});
+
+function tickSale() {
+  const left = Math.floor((Date.parse(CONFIG.saleEnds) - Date.now()) / 1000);
+  const banner = document.getElementById('sale');
+  const justEnded = !banner.hidden && !(left > 0);
+  banner.hidden = !(left > 0);
+  if (justEnded && !/^#\/(checkout|order)/.test(location.hash)) render(); // put regular prices back
+  if (!(left > 0)) return;
+  const two = (n) => String(n).padStart(2, '0');
+  document.getElementById('countdown').textContent = `${Math.floor(left / 86400)}d ${two(Math.floor(left / 3600) % 24)}h ${two(Math.floor(left / 60) % 60)}m ${two(left % 60)}s`;
+  setTimeout(tickSale, 1000);
+}
+tickSale();
